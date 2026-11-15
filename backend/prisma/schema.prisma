@@ -15,7 +15,7 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  resumes  Resume[]
+  resume Resume?
   messages GeneratedMessage[]
 }
 
@@ -46,6 +46,7 @@ model GeneratedMessage {
   generatedText   String      @db.Text
 
   createdAt       DateTime    @default(now())
+  updatedAt DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
